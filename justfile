@@ -51,8 +51,8 @@ test-one test:
 
 # SkillCore is private, so the build needs a read token as a build secret.
 docker-build image="skillbot:local":
-    @test -n "${SKILLPLATFORM_READ_TOKEN:-}" || (echo 'Set SKILLPLATFORM_READ_TOKEN, for example: export SKILLPLATFORM_READ_TOKEN=$(gh auth token)' >&2; exit 1)
-    docker build --secret id=github_token,env=SKILLPLATFORM_READ_TOKEN -t {{ image }} .
+    @test -n "${KNOTUM_READ_TOKEN:-}" || (echo 'Set KNOTUM_READ_TOKEN, for example: export KNOTUM_READ_TOKEN=$(gh auth token)' >&2; exit 1)
+    docker build --secret id=github_token,env=KNOTUM_READ_TOKEN -t {{ image }} .
 
 docker-run image="skillbot:local":
     docker run --rm --env-file .env {{ image }}
