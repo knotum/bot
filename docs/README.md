@@ -35,23 +35,23 @@ it used to enforce are written down here, and the bot rebuilds them on its own d
   The bot has built none of their rules yet; what SkillForge built is in the specs above, and #47's retention
   question is [open](decisions/README.md#to-decide).
 
-[adr-0009]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/main/docs/decisions/0009-bot-owns-its-discord-workflows.md
-[rebuild]: https://github.com/Nachhilfe-Leon-Weimann/skillbot/issues/22
-[v050]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/tree/v0.5.0
-[t-transitions]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/tests/db/test_bot_transitions_service.py
-[t-operations]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/tests/db/test_bot_operations_service.py
-[t-reaper]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/tests/db/test_bot_reaper_service.py
-[t-jobs]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/tests/db/test_bot_jobs_service.py
-[s-guardian]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/docs/specs/lifecycle-guardian.md
-[s-offboarding]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/docs/specs/off-boarding-transitions.md
-[s-cancel]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/docs/specs/operation-cancel.md
-[s-ops]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/docs/specs/ops-read-plane.md
-[s-principals]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/docs/specs/principals-and-provisioning.md
-[s-batch]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/docs/specs/batch-lookups.md
-[adr-0003]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/docs/decisions/0003-two-phase-transitions.md
-[adr-0004]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/docs/decisions/0004-forge-first-job-queue.md
-[i4]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/issues/4
-[i47]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/issues/47
-[i48]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/issues/48
-[i50]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/issues/50
-[i52]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/issues/52
+[adr-0009]: https://github.com/knotum/api/blob/main/docs/decisions/0009-bot-owns-its-discord-workflows.md
+[rebuild]: https://github.com/knotum/bot/issues/22
+[v050]: https://github.com/knotum/api/tree/v0.5.0
+[t-transitions]: https://github.com/knotum/api/blob/v0.5.0/tests/db/test_bot_transitions_service.py
+[t-operations]: https://github.com/knotum/api/blob/v0.5.0/tests/db/test_bot_operations_service.py
+[t-reaper]: https://github.com/knotum/api/blob/v0.5.0/tests/db/test_bot_reaper_service.py
+[t-jobs]: https://github.com/knotum/api/blob/v0.5.0/tests/db/test_bot_jobs_service.py
+[s-guardian]: https://github.com/knotum/api/blob/v0.5.0/docs/specs/lifecycle-guardian.md
+[s-offboarding]: https://github.com/knotum/api/blob/v0.5.0/docs/specs/off-boarding-transitions.md
+[s-cancel]: https://github.com/knotum/api/blob/v0.5.0/docs/specs/operation-cancel.md
+[s-ops]: https://github.com/knotum/api/blob/v0.5.0/docs/specs/ops-read-plane.md
+[s-principals]: https://github.com/knotum/api/blob/v0.5.0/docs/specs/principals-and-provisioning.md
+[s-batch]: https://github.com/knotum/api/blob/v0.5.0/docs/specs/batch-lookups.md
+[adr-0003]: https://github.com/knotum/api/blob/v0.5.0/docs/decisions/0003-two-phase-transitions.md
+[adr-0004]: https://github.com/knotum/api/blob/v0.5.0/docs/decisions/0004-forge-first-job-queue.md
+[i4]: https://github.com/knotum/api/issues/4
+[i47]: https://github.com/knotum/api/issues/47
+[i48]: https://github.com/knotum/api/issues/48
+[i50]: https://github.com/knotum/api/issues/50
+[i52]: https://github.com/knotum/api/issues/52

@@ -1,7 +1,7 @@
 # SkillBot
 
 The Discord bot of the skill-platform: tutoring management on Discord, backed by the
-[skillforge](https://github.com/Nachhilfe-Leon-Weimann/skillforge) API.
+[skillforge](https://github.com/knotum/api) API.
 
 The Discord rules it keeps and its contracts with SkillForge are in [`docs/`](docs/README.md).
 
@@ -24,6 +24,6 @@ Merging the release PR (`chore(main): release X.Y.Z`) is the release: tag, image
 the version or tag by hand - the conventional commits on `main` (`feat`, `fix`, `!`) drive both.
 
 The platform's one flow, documented in skillforge:
-[`release-flow.md`](https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/main/docs/specs/release-flow.md)
-(the why), [rolling back](https://github.com/Nachhilfe-Leon-Weimann/skillforge#rolling-back), and
+[`release-flow.md`](https://github.com/knotum/api/blob/main/docs/specs/release-flow.md)
+(the why), [rolling back](https://github.com/knotum/api#rolling-back), and
 [`skill-platform-workflows`](https://github.com/Nachhilfe-Leon-Weimann/skill-platform-workflows) (the deploy).
