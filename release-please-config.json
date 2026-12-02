@@ -18,10 +18,10 @@
   "packages": {
     ".": {
       "release-type": "python",
-      "package-name": "skillbot",
+      "package-name": "knotum-bot",
       "release-as": "0.1.0",
       "extra-files": [
-        { "type": "toml", "path": "uv.lock", "jsonpath": "$.package[?(@.name.value=='skillbot')].version" },
+        { "type": "toml", "path": "uv.lock", "jsonpath": "$.package[?(@.name.value=='knotum-bot')].version" },
         { "type": "generic", "path": "compose.yml" }
       ]
     }

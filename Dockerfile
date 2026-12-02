@@ -15,7 +15,7 @@ RUN apt-get update \
 
 COPY pyproject.toml uv.lock README.md ./
 
-# skillcore is a private git dependency: the token is only there while this layer builds. --locked fails the
+# knotum-core is a private git dependency: the token is only there while this layer builds. --locked fails the
 # build on a stale uv.lock instead of producing an image that cannot start.
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=secret,id=github_token,required=true \
@@ -36,13 +36,13 @@ ENV PATH="/app/.venv/bin:${PATH}" \
 
 WORKDIR /app
 
-RUN useradd --create-home --shell /usr/sbin/nologin skillbot
+RUN useradd --create-home --shell /usr/sbin/nologin knotum
 
-COPY --from=builder --chown=skillbot:skillbot /app/.venv ./.venv
-COPY --from=builder --chown=skillbot:skillbot /app/src ./src
+COPY --from=builder --chown=knotum:knotum /app/.venv ./.venv
+COPY --from=builder --chown=knotum:knotum /app/src ./src
 
-RUN mkdir -p /app/logs && chown -R skillbot:skillbot /app
+RUN mkdir -p /app/logs && chown -R knotum:knotum /app
 
-USER skillbot
+USER knotum
 
-CMD ["python", "-m", "skillbot"]
+CMD ["python", "-m", "knotum_bot"]

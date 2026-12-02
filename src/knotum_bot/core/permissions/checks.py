@@ -1,7 +1,7 @@
 import discord
 from discord import app_commands
 
-from skillbot.core.models import CommandEnvKind
+from knotum_bot.core.models import CommandEnvKind
 
 from .cmd_env import CmdEnvDecision, CommandEnvironmentService
 from .service import PermissionAction, PermissionDecision, PermissionService

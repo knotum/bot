@@ -4,10 +4,10 @@ from dataclasses import dataclass
 import discord
 from discord import app_commands
 
-from skillbot.core.discord_roles import DiscordRoleResolver
-from skillbot.core.models import MemberRole
-from skillbot.core.permissions import CommandEnvironmentService
-from skillbot.core.skillforge import SkillForgeClient
+from knotum_bot.core.discord_roles import DiscordRoleResolver
+from knotum_bot.core.knotum_api import KnotumApiClient
+from knotum_bot.core.models import MemberRole
+from knotum_bot.core.permissions import CommandEnvironmentService
 
 log = logging.getLogger(__name__)
 
@@ -32,7 +32,7 @@ class TeacherEnableResult:
 class TeacherEnableService:
     def __init__(
         self,
-        client: SkillForgeClient,
+        client: KnotumApiClient,
         command_env_service: CommandEnvironmentService | None = None,
     ):
         self._client = client

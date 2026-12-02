@@ -3,15 +3,15 @@ from enum import StrEnum
 
 import discord
 
-from skillbot.core.discord_roles import DiscordRoleResolver
-from skillbot.core.models import (
+from knotum_bot.core.discord_roles import DiscordRoleResolver
+from knotum_bot.core.knotum_api import KnotumApiClient
+from knotum_bot.core.models import (
     MemberRole,
     PermissionGrant,
     PermissionGrantEffect,
     PermissionSubject,
     PermissionSubjectType,
 )
-from skillbot.core.skillforge import SkillForgeClient
 
 # region Config
 
@@ -69,7 +69,7 @@ class _MatchedGrant:
 class PermissionService:
     def __init__(
         self,
-        client: SkillForgeClient,
+        client: KnotumApiClient,
         *,
         db: object | None = None,
         role_resolver: DiscordRoleResolver | None = None,

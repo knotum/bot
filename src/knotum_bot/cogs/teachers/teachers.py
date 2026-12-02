@@ -4,10 +4,10 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-from skillbot.cogs.teachers.service import TeacherEnableError, TeacherEnableService
-from skillbot.core.bot import SkillBot
-from skillbot.core.models import CommandEnvKind
-from skillbot.core.permissions import PermissionAction, require_action, require_cmd_env
+from knotum_bot.cogs.teachers.service import TeacherEnableError, TeacherEnableService
+from knotum_bot.core.bot import KnotumBot
+from knotum_bot.core.models import CommandEnvKind
+from knotum_bot.core.permissions import PermissionAction, require_action, require_cmd_env
 
 log = logging.getLogger(__name__)
 
@@ -15,9 +15,9 @@ log = logging.getLogger(__name__)
 class Teachers(commands.GroupCog, name="teachers"):
     """Handling teachers"""
 
-    def __init__(self, bot: SkillBot):
+    def __init__(self, bot: KnotumBot):
         self.bot = bot
-        self.service = TeacherEnableService(bot.skillforge, bot.command_env_service)
+        self.service = TeacherEnableService(bot.knotum_api, bot.command_env_service)
         super().__init__()
 
     @commands.Cog.listener()

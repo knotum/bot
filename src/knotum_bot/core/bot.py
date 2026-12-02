@@ -4,25 +4,25 @@ import pkgutil
 import discord
 from discord import app_commands
 from discord.ext import commands
-from skillcore.logging import get_logger
+from knotum_core.logging import get_logger
 
 from .app_command_logger import AppCommandLogger, AppCommandLogPolicy
 from .config import Settings
+from .knotum_api import KnotumApiClient
 from .permissions import CommandEnvironmentService, PermissionDenied, PermissionService
-from .skillforge import SkillForgeClient
 
 log = get_logger(__name__)
 
 
-class SkillBot(commands.Bot):
+class KnotumBot(commands.Bot):
     def __init__(self, settings: Settings):
         intents = discord.Intents.all()
         super().__init__(command_prefix="!", intents=intents)
 
         self.settings = settings
-        self.skillforge = SkillForgeClient(settings=settings.skillforge)
-        self.permission_service = PermissionService(self.skillforge)
-        self.command_env_service = CommandEnvironmentService(self.skillforge)
+        self.knotum_api = KnotumApiClient(settings=settings.knotum_api)
+        self.permission_service = PermissionService(self.knotum_api)
+        self.command_env_service = CommandEnvironmentService(self.knotum_api)
 
         self.app_cmd_logger = AppCommandLogger(
             policy=AppCommandLogPolicy(
@@ -39,7 +39,7 @@ class SkillBot(commands.Bot):
         try:
             await super().close()
         finally:
-            await self.skillforge.close()
+            await self.knotum_api.close()
 
     async def on_ready(self) -> None:
         log.info("Logged in as %s", self.user)
@@ -85,14 +85,14 @@ class SkillBot(commands.Bot):
 
     async def _load_extensions(self) -> None:
         """
-        Auto-discover subpackages in _skillbot.cogs.*_ and load each package as extension.
+        Auto-discover subpackages in _knotum_bot.cogs.*_ and load each package as extension.
 
         Convention:
-        - Each subpackage: _skillbot/cogs/pkg/__init__.py_ provides (async) 'setup(bot)'
+        - Each subpackage: _knotum_bot/cogs/pkg/__init__.py_ provides (async) 'setup(bot)'
         - Skips private packages starting with "_"
         """
 
-        base = "skillbot.cogs"
+        base = "knotum_bot.cogs"
         cogs_pkg = importlib.import_module(base)
 
         for m in pkgutil.iter_modules(cogs_pkg.__path__):

@@ -4,10 +4,10 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-from skillbot.cogs.students.service import StudentEnableError, StudentEnableService
-from skillbot.core.bot import SkillBot
-from skillbot.core.models import CommandEnvKind
-from skillbot.core.permissions import PermissionAction, require_action, require_cmd_env
+from knotum_bot.cogs.students.service import StudentEnableError, StudentEnableService
+from knotum_bot.core.bot import KnotumBot
+from knotum_bot.core.models import CommandEnvKind
+from knotum_bot.core.permissions import PermissionAction, require_action, require_cmd_env
 
 log = logging.getLogger(__name__)
 
@@ -15,9 +15,9 @@ log = logging.getLogger(__name__)
 class Students(commands.GroupCog, name="students"):
     """Handling students"""
 
-    def __init__(self, bot: SkillBot) -> None:
+    def __init__(self, bot: KnotumBot) -> None:
         self.bot = bot
-        self.service = StudentEnableService(bot.skillforge)
+        self.service = StudentEnableService(bot.knotum_api)
         super().__init__()
 
     @commands.Cog.listener()
