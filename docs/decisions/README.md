@@ -29,9 +29,9 @@ Open for the business. The specs record what SkillForge `v0.5.0` did; neither an
 - An explicit deny for one person has no successor: disable the account or remove the role ([ADR 0009][adr-0009],
   "No second rights system").
 
-[adr-0009]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/main/docs/decisions/0009-bot-owns-its-discord-workflows.md
-[adr-0003]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/docs/decisions/0003-two-phase-transitions.md
-[adr-0004]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/docs/decisions/0004-forge-first-job-queue.md
-[m-relation]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/app/core/db/models/core/party_relation.py
-[m-student]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/app/core/db/models/bot/student_workspace.py
-[i47]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/issues/47
+[adr-0009]: https://github.com/knotum/api/blob/main/docs/decisions/0009-bot-owns-its-discord-workflows.md
+[adr-0003]: https://github.com/knotum/api/blob/v0.5.0/docs/decisions/0003-two-phase-transitions.md
+[adr-0004]: https://github.com/knotum/api/blob/v0.5.0/docs/decisions/0004-forge-first-job-queue.md
+[m-relation]: https://github.com/knotum/api/blob/v0.5.0/app/core/db/models/core/party_relation.py
+[m-student]: https://github.com/knotum/api/blob/v0.5.0/app/core/db/models/bot/student_workspace.py
+[i47]: https://github.com/knotum/api/issues/47
