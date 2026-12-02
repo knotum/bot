@@ -1,6 +1,6 @@
 # Spec: Command environments
 
-> Status: Handover from SkillForge [`v0.5.0`][v050] ([#21][issue]).
+> Status: Handover from the knotum API [`v0.5.0`][v050] ([#21][issue]).
 
 A command environment allows one kind of command in one channel ([`CommandEnvChannel`][m-cmdenv],
 [`command_envs.py`][svc-cmdenv]).
@@ -21,8 +21,8 @@ A command environment allows one kind of command in one channel ([`CommandEnvCha
 - **Not tied to a workspace:** no transition writes a command environment; a tutor workspace's
   `command_channel_id` and a `tutor_cmd` environment are separate records.
 
-[v050]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/tree/v0.5.0
-[issue]: https://github.com/Nachhilfe-Leon-Weimann/skillbot/issues/21
-[m-cmdenv]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/app/core/db/models/bot/command_env_channel.py
-[svc-cmdenv]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/app/services/bot/command_envs.py
-[sb-models]: https://github.com/Nachhilfe-Leon-Weimann/skillbot/blob/v0.1.0/src/skillbot/core/models.py
+[v050]: https://github.com/knotum/api/tree/v0.5.0
+[issue]: https://github.com/knotum/bot/issues/21
+[m-cmdenv]: https://github.com/knotum/api/blob/v0.5.0/app/core/db/models/bot/command_env_channel.py
+[svc-cmdenv]: https://github.com/knotum/api/blob/v0.5.0/app/services/bot/command_envs.py
+[sb-models]: https://github.com/knotum/bot/blob/v0.1.0/src/skillbot/core/models.py

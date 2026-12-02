@@ -1,8 +1,8 @@
 # Spec: Reservations
 
-> Status: Handover from SkillForge [`v0.5.0`][v050] ([#21][issue]). SkillForge planned every Discord change in two
-> phases ([ADR 0003][adr-0003]): `prepare` checked and reserved, the bot changed Discord, `commit` recorded the
-> result. [ADR 0009][adr-0009] moves this into the bot as "an internal saga with its own locks"; these are the
+> Status: Handover from the knotum API [`v0.5.0`][v050] ([#21][issue]). The knotum API planned every Discord change
+> in two phases ([ADR 0003][adr-0003]): `prepare` checked and reserved, the bot changed Discord, `commit` recorded
+> the result. [ADR 0009][adr-0009] moves this into the bot as "an internal saga with its own locks"; these are the
 > semantics it keeps.
 
 ## The reservation
@@ -56,7 +56,7 @@
 ## The race
 
 Two prepares of one key in parallel transactions do not see each other's uncommitted insert, so a lookup alone would
-book twice. Commit [`072c3b7`][c-072c3b7] (SkillForge [#48][i48]) closes it:
+book twice. Commit [`072c3b7`][c-072c3b7] (knotum API [#48][i48]) closes it:
 
 - **A partial unique index**, `uq_operation_prepared_subject_kind` on (`guild_id`, `subject_discord_id`, `kind`)
   where the status is `prepared`. It cannot filter on `expires_at` (`now()` is not immutable), so an expired row
@@ -87,18 +87,18 @@ From the [lifecycle guardian][s-guardian] ([`reaper.py`][reaper], [`app/workers/
   `REAP_BATCH_LIMIT` (100).
 - **At least once:** a reclaimed job is delivered again, so every handler must be idempotent ([ADR 0004][adr-0004]).
 
-[v050]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/tree/v0.5.0
-[issue]: https://github.com/Nachhilfe-Leon-Weimann/skillbot/issues/21
-[adr-0003]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/docs/decisions/0003-two-phase-transitions.md
-[adr-0004]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/docs/decisions/0004-forge-first-job-queue.md
-[adr-0009]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/main/docs/decisions/0009-bot-owns-its-discord-workflows.md
-[m-operation]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/app/core/db/models/bot/operation.py
-[transitions]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/app/services/bot/transitions.py
-[reaper]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/app/services/bot/reaper.py
-[worker]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/app/workers/reaper.py
-[database]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/app/core/db/database.py
-[s-cancel]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/docs/specs/operation-cancel.md
-[s-guardian]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/docs/specs/lifecycle-guardian.md
-[c-072c3b7]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/commit/072c3b780ba4fdf934d24f962d6727cd66491cd2
-[i48]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/issues/48
+[v050]: https://github.com/knotum/api/tree/v0.5.0
+[issue]: https://github.com/knotum/bot/issues/21
+[adr-0003]: https://github.com/knotum/api/blob/v0.5.0/docs/decisions/0003-two-phase-transitions.md
+[adr-0004]: https://github.com/knotum/api/blob/v0.5.0/docs/decisions/0004-forge-first-job-queue.md
+[adr-0009]: https://github.com/knotum/api/blob/main/docs/decisions/0009-bot-owns-its-discord-workflows.md
+[m-operation]: https://github.com/knotum/api/blob/v0.5.0/app/core/db/models/bot/operation.py
+[transitions]: https://github.com/knotum/api/blob/v0.5.0/app/services/bot/transitions.py
+[reaper]: https://github.com/knotum/api/blob/v0.5.0/app/services/bot/reaper.py
+[worker]: https://github.com/knotum/api/blob/v0.5.0/app/workers/reaper.py
+[database]: https://github.com/knotum/api/blob/v0.5.0/app/core/db/database.py
+[s-cancel]: https://github.com/knotum/api/blob/v0.5.0/docs/specs/operation-cancel.md
+[s-guardian]: https://github.com/knotum/api/blob/v0.5.0/docs/specs/lifecycle-guardian.md
+[c-072c3b7]: https://github.com/knotum/api/commit/072c3b780ba4fdf934d24f962d6727cd66491cd2
+[i48]: https://github.com/knotum/api/issues/48
 [decide]: ../decisions/README.md#to-decide

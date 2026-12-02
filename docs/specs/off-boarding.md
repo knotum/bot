@@ -1,6 +1,6 @@
 # Spec: Off-boarding
 
-> Status: Handover from SkillForge [`v0.5.0`][v050] ([#21][issue]), with the triggers of SkillForge's
+> Status: Handover from the knotum API [`v0.5.0`][v050] ([#21][issue]), with the triggers of the knotum API's
 > [bot-decoupling arc][handover].
 
 ## What triggers it
@@ -43,11 +43,11 @@ first ([teardown order](workspaces.md#teardown-order)).
   ([decisions](../decisions/README.md#to-decide)). At `v0.5.0` off-boarding deleted the channel; the archive
   categories held stashed students only.
 
-[v050]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/tree/v0.5.0
-[issue]: https://github.com/Nachhilfe-Leon-Weimann/skillbot/issues/21
-[handover]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/main/docs/specs/bot-decoupling.md#handover-to-skillbot
-[decisions]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/main/docs/specs/bot-decoupling.md#decisions
-[adr-0009]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/main/docs/decisions/0009-bot-owns-its-discord-workflows.md
-[change-signals]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/main/docs/ARCHITECTURE.md#change-signals
-[transitions]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/app/services/bot/transitions.py
-[s-offboarding]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/docs/specs/off-boarding-transitions.md
+[v050]: https://github.com/knotum/api/tree/v0.5.0
+[issue]: https://github.com/knotum/bot/issues/21
+[handover]: https://github.com/knotum/api/blob/main/docs/specs/bot-decoupling.md#handover-to-skillbot
+[decisions]: https://github.com/knotum/api/blob/main/docs/specs/bot-decoupling.md#decisions
+[adr-0009]: https://github.com/knotum/api/blob/main/docs/decisions/0009-bot-owns-its-discord-workflows.md
+[change-signals]: https://github.com/knotum/api/blob/main/docs/ARCHITECTURE.md#change-signals
+[transitions]: https://github.com/knotum/api/blob/v0.5.0/app/services/bot/transitions.py
+[s-offboarding]: https://github.com/knotum/api/blob/v0.5.0/docs/specs/off-boarding-transitions.md

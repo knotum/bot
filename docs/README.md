@@ -1,6 +1,6 @@
-# SkillBot docs
+# knotum Bot docs
 
-What the bot must do and why. SkillForge stopped being the bot's backend ([ADR 0009][adr-0009]); the Discord rules
+What the bot must do and why. The knotum API stopped being the bot's backend ([ADR 0009][adr-0009]); the Discord rules
 it used to enforce are written down here, and the bot rebuilds them on its own database ([#22][rebuild]).
 
 ## Specs
@@ -12,17 +12,17 @@ it used to enforce are written down here, and the bot rebuilds them on its own d
 | [Off-boarding](specs/off-boarding.md)                 | what ends a workspace and what it never touches                        |
 | [Command environments](specs/command-environments.md) | which channel a kind of command runs in                                |
 | [Topology and roles](specs/topology-and-roles.md)     | guild, channels, members, roles - and what changes                     |
-| [SkillForge contracts](specs/skillforge-contracts.md) | pulling, the token exchange, errors, `/link`                           |
+| [knotum API contracts](specs/knotum-api-contracts.md) | pulling, the token exchange, errors, `/link`                           |
 
 [Decisions](decisions/README.md) holds the inherited decisions and the questions still open.
 
 ## References
 
-- A rule read out of the code SkillForge removes links SkillForge's tag [`v0.5.0`][v050], which keeps that code, its
-  tests and its bot specs. A contract SkillForge keeps links SkillForge's `main`.
+- A rule read out of the code the knotum API removes links the knotum API's tag [`v0.5.0`][v050], which keeps that
+  code, its tests and its bot specs. A contract the knotum API keeps links the knotum API's `main`.
 - Code is named by symbol, never by line number.
 
-## Reference material at SkillForge `v0.5.0`
+## Reference material at knotum API `v0.5.0`
 
 - **Tests:** [`test_bot_transitions_service.py`][t-transitions] (55 items, the concurrency tests included),
   [`test_bot_operations_service.py`][t-operations], [`test_bot_reaper_service.py`][t-reaper],
@@ -31,8 +31,8 @@ it used to enforce are written down here, and the bot rebuilds them on its own d
   [operation cancel][s-cancel], [ops read plane][s-ops], [principals and provisioning][s-principals],
   [batch lookups][s-batch].
 - **Decisions:** [ADR 0003][adr-0003] and [ADR 0004][adr-0004], superseded by ADR 0009.
-- **Closed issues with unticked criteria:** SkillForge [#4][i4], [#47][i47], [#48][i48], [#50][i50] and [#52][i52].
-  The bot has built none of their rules yet; what SkillForge built is in the specs above, and #47's retention
+- **Closed issues with unticked criteria:** knotum API [#4][i4], [#47][i47], [#48][i48], [#50][i50] and [#52][i52].
+  The bot has built none of their rules yet; what the knotum API built is in the specs above, and #47's retention
   question is [open](decisions/README.md#to-decide).
 
 [adr-0009]: https://github.com/knotum/api/blob/main/docs/decisions/0009-bot-owns-its-discord-workflows.md

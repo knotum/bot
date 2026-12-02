@@ -1,6 +1,6 @@
 # Spec: Workspaces
 
-> Status: Handover from SkillForge [`v0.5.0`][v050] ([#21][issue]) - what SkillForge enforced for the bot until
+> Status: Handover from the knotum API [`v0.5.0`][v050] ([#21][issue]) - what the knotum API enforced for the bot until
 > [ADR 0009][adr-0009]. The bot keeps these rules on its own database.
 
 ## Shape
@@ -83,10 +83,10 @@ Each one is a reservation first ([Reservations](reservations.md)), then a commit
 - **A child channel goes before its category** - in Discord and in the records: `commit_tutor_deactivation` deletes
   the command channel (child) before the category (parent), then flips the tutor's `active` off.
 
-[v050]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/tree/v0.5.0
-[issue]: https://github.com/Nachhilfe-Leon-Weimann/skillbot/issues/21
-[adr-0009]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/main/docs/decisions/0009-bot-owns-its-discord-workflows.md
-[transitions]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/app/services/bot/transitions.py
-[m-tutor]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/app/core/db/models/bot/tutor_workspace.py
-[m-student]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/app/core/db/models/bot/student_workspace.py
-[m-archive]: https://github.com/Nachhilfe-Leon-Weimann/skillforge/blob/v0.5.0/app/core/db/models/bot/archive_category.py
+[v050]: https://github.com/knotum/api/tree/v0.5.0
+[issue]: https://github.com/knotum/bot/issues/21
+[adr-0009]: https://github.com/knotum/api/blob/main/docs/decisions/0009-bot-owns-its-discord-workflows.md
+[transitions]: https://github.com/knotum/api/blob/v0.5.0/app/services/bot/transitions.py
+[m-tutor]: https://github.com/knotum/api/blob/v0.5.0/app/core/db/models/bot/tutor_workspace.py
+[m-student]: https://github.com/knotum/api/blob/v0.5.0/app/core/db/models/bot/student_workspace.py
+[m-archive]: https://github.com/knotum/api/blob/v0.5.0/app/core/db/models/bot/archive_category.py
