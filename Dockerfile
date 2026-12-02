@@ -1,6 +1,8 @@
 # syntax=docker/dockerfile:1.7
 
-FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim AS builder
+# Both stages must run the same Python minor and Debian release: the .venv built here links against the builder's
+# interpreter and holds packages for its ABI. tests/test_python_version.py fails when they drift apart.
+FROM ghcr.io/astral-sh/uv:python3.15-trixie-slim AS builder
 
 ENV GIT_TERMINAL_PROMPT=0 \
     UV_COMPILE_BYTECODE=1 \
@@ -27,7 +29,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 COPY src ./src
 
-FROM python:3.15-slim-bookworm AS runtime
+FROM python:3.15-slim-trixie AS runtime
 
 ENV PATH="/app/.venv/bin:${PATH}" \
     PYTHONPATH="/app/src" \
