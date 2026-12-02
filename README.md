@@ -26,4 +26,4 @@ the version or tag by hand - the conventional commits on `main` (`feat`, `fix`, 
 The platform's one flow, documented in skillforge:
 [`release-flow.md`](https://github.com/knotum/api/blob/main/docs/specs/release-flow.md)
 (the why), [rolling back](https://github.com/knotum/api#rolling-back), and
-[`skill-platform-workflows`](https://github.com/Nachhilfe-Leon-Weimann/skill-platform-workflows) (the deploy).
+[`skill-platform-workflows`](https://github.com/knotum/workflows) (the deploy).
