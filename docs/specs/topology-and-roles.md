@@ -37,7 +37,7 @@
 
 [v050]: https://github.com/knotum/api/tree/v0.5.0
 [issue]: https://github.com/knotum/bot/issues/21
-[handover]: https://github.com/knotum/api/blob/main/docs/specs/bot-decoupling.md#handover-to-skillbot
+[handover]: https://github.com/knotum/api/blob/main/docs/specs/bot-decoupling.md#handover-to-knotum-bot
 [adr-0009]: https://github.com/knotum/api/blob/main/docs/decisions/0009-bot-owns-its-discord-workflows.md
 [m-guild]: https://github.com/knotum/api/blob/v0.5.0/app/core/db/models/bot/discord_guild.py
 [m-channel]: https://github.com/knotum/api/blob/v0.5.0/app/core/db/models/bot/discord_channel.py

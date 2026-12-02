@@ -45,7 +45,7 @@ first ([teardown order](workspaces.md#teardown-order)).
 
 [v050]: https://github.com/knotum/api/tree/v0.5.0
 [issue]: https://github.com/knotum/bot/issues/21
-[handover]: https://github.com/knotum/api/blob/main/docs/specs/bot-decoupling.md#handover-to-skillbot
+[handover]: https://github.com/knotum/api/blob/main/docs/specs/bot-decoupling.md#handover-to-knotum-bot
 [decisions]: https://github.com/knotum/api/blob/main/docs/specs/bot-decoupling.md#decisions
 [adr-0009]: https://github.com/knotum/api/blob/main/docs/decisions/0009-bot-owns-its-discord-workflows.md
 [change-signals]: https://github.com/knotum/api/blob/main/docs/ARCHITECTURE.md#change-signals
