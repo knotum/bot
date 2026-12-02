@@ -10,13 +10,13 @@ from skillforge_client import Client
 from skillforge_client.api.auth import auth_create_token
 from skillforge_client.models import AccessTokenResponse, BodyAuthCreateToken
 
-from .errors import SkillForgeClientAuthenticationError, SkillForgeResponseError, SkillForgeUnavailable
+from .errors import KnotumApiClientAuthenticationError, KnotumApiResponseError, KnotumApiUnavailable
 
 
 class ClientCredentialsAuth(httpx.Auth):
-    """Acquire and refresh SkillForge access tokens for HTTPX requests."""
+    """Acquire and refresh knotum API access tokens for HTTPX requests."""
 
-    # A request may be replayed once after SkillForge rejects an access token.
+    # A request may be replayed once after the knotum API rejects an access token.
     requires_request_body = True
     requires_response_body = True
 
@@ -89,7 +89,7 @@ class ClientCredentialsAuth(httpx.Auth):
 
         token = response.parsed
         if token.expires_in <= 0:
-            raise SkillForgeResponseError("SkillForge returned an already expired access token")
+            raise KnotumApiResponseError("knotum API returned an already expired access token")
 
         refresh_margin = min(30.0, token.expires_in * 0.1)
         self._access_token = token.access_token
@@ -102,9 +102,9 @@ class ClientCredentialsAuth(httpx.Auth):
             HTTPStatus.UNAUTHORIZED,
             HTTPStatus.UNPROCESSABLE_ENTITY,
         }:
-            raise SkillForgeClientAuthenticationError("SkillForge rejected the client credentials")
+            raise KnotumApiClientAuthenticationError("knotum API rejected the client credentials")
 
         if status_code >= HTTPStatus.INTERNAL_SERVER_ERROR:
-            raise SkillForgeUnavailable("SkillForge could not issue an access token")
+            raise KnotumApiUnavailable("knotum API could not issue an access token")
 
-        raise SkillForgeResponseError(f"Unexpected SkillForge token response: HTTP {status_code}")
+        raise KnotumApiResponseError(f"Unexpected knotum API token response: HTTP {status_code}")

@@ -4,12 +4,12 @@ from typing import Any
 import pytest
 from skillforge_client.types import Response
 
-from skillbot.core.skillforge.errors import (
-    SkillForgeClientAuthenticationError,
-    SkillForgeResponseError,
-    SkillForgeUnavailable,
+from knotum_bot.core.knotum_api.errors import (
+    KnotumApiClientAuthenticationError,
+    KnotumApiResponseError,
+    KnotumApiUnavailable,
 )
-from skillbot.core.skillforge.helpers import require_no_content, require_response
+from knotum_bot.core.knotum_api.helpers import require_no_content, require_response
 
 
 class _Payload:
@@ -38,7 +38,7 @@ def test_require_response_returns_expected_model() -> None:
 
 
 def test_require_response_rejects_wrong_success_status() -> None:
-    with pytest.raises(SkillForgeResponseError, match="Expected SkillForge HTTP 201"):
+    with pytest.raises(KnotumApiResponseError, match="Expected knotum API HTTP 201"):
         require_response(
             _response(HTTPStatus.OK, _Payload()),
             status=HTTPStatus.CREATED,
@@ -47,7 +47,7 @@ def test_require_response_rejects_wrong_success_status() -> None:
 
 
 def test_require_response_rejects_wrong_payload_model() -> None:
-    with pytest.raises(SkillForgeResponseError, match="Expected SkillForge response model _Payload"):
+    with pytest.raises(KnotumApiResponseError, match="Expected knotum API response model _Payload"):
         require_response(
             _response(HTTPStatus.OK, object()),
             status=HTTPStatus.OK,
@@ -58,10 +58,10 @@ def test_require_response_rejects_wrong_payload_model() -> None:
 @pytest.mark.parametrize(
     ("status", "error"),
     [
-        (HTTPStatus.UNAUTHORIZED, SkillForgeClientAuthenticationError),
-        (HTTPStatus.FORBIDDEN, SkillForgeResponseError),
-        (HTTPStatus.INTERNAL_SERVER_ERROR, SkillForgeUnavailable),
-        (HTTPStatus.SERVICE_UNAVAILABLE, SkillForgeUnavailable),
+        (HTTPStatus.UNAUTHORIZED, KnotumApiClientAuthenticationError),
+        (HTTPStatus.FORBIDDEN, KnotumApiResponseError),
+        (HTTPStatus.INTERNAL_SERVER_ERROR, KnotumApiUnavailable),
+        (HTTPStatus.SERVICE_UNAVAILABLE, KnotumApiUnavailable),
     ],
 )
 def test_require_response_translates_common_errors(
@@ -81,5 +81,5 @@ def test_require_no_content_accepts_empty_response() -> None:
 
 
 def test_require_no_content_rejects_payload() -> None:
-    with pytest.raises(SkillForgeResponseError, match="Expected an empty SkillForge response"):
+    with pytest.raises(KnotumApiResponseError, match="Expected an empty knotum API response"):
         require_no_content(_response(HTTPStatus.NO_CONTENT, _Payload()))

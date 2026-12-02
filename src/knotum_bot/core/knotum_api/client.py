@@ -3,15 +3,15 @@ from skillforge_client import AuthenticatedClient, Client
 from skillforge_client.api.system import system_liveness_check
 from skillforge_client.models import HealthCheckResponse
 
-from skillbot.core.config import SkillForgeSettings
+from knotum_bot.core.config import KnotumApiSettings
 
 from .auth import ClientCredentialsAuth
-from .helpers import skillforge_boundary
+from .helpers import knotum_api_boundary
 
 
-@skillforge_boundary
-class SkillForgeClient:
-    def __init__(self, settings: SkillForgeSettings) -> None:
+@knotum_api_boundary
+class KnotumApiClient:
+    def __init__(self, settings: KnotumApiSettings) -> None:
         self.settings = settings
         timeout = httpx.Timeout(settings.timeout_seconds)
 

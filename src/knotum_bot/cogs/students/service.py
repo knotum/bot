@@ -5,8 +5,8 @@ from uuid import UUID
 import discord
 from discord import app_commands
 
-from skillbot.core.discord_roles import DiscordRoleResolver
-from skillbot.core.skillforge import SkillForgeClient
+from knotum_bot.core.discord_roles import DiscordRoleResolver
+from knotum_bot.core.knotum_api import KnotumApiClient
 
 log = logging.getLogger(__name__)
 
@@ -31,7 +31,7 @@ class StudentEnableResult:
 class CustomerResolver:
     """Local helper for the legacy customer-party selection rule.
 
-    Skillforge should own the actual customer lookup. The bot only keeps the
+    The knotum API should own the actual customer lookup. The bot only keeps the
     deterministic selection rule here because it is useful and already tested.
     """
 
@@ -61,7 +61,7 @@ class CustomerResolver:
 
 
 class StudentEnableService:
-    def __init__(self, client: SkillForgeClient):
+    def __init__(self, client: KnotumApiClient):
         self._client = client
         self._role_resolver = DiscordRoleResolver()
 

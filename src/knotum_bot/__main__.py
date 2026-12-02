@@ -1,10 +1,10 @@
 import asyncio
 import logging
 
-from skillcore.logging import configure_logging, get_logger
+from knotum_core.logging import configure_logging, get_logger
 
-from skillbot.core.bot import SkillBot
-from skillbot.core.config import get_settings
+from knotum_bot.core.bot import KnotumBot
+from knotum_bot.core.config import get_settings
 
 
 def _prepare_logging() -> None:
@@ -19,7 +19,7 @@ async def main() -> None:
     logger = get_logger(__name__)
 
     settings = get_settings()
-    bot = SkillBot(settings)
+    bot = KnotumBot(settings)
 
     async with bot:
         try:

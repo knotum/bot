@@ -2,9 +2,9 @@ from dataclasses import dataclass
 
 import discord
 
-from skillbot.core.discord_roles import DiscordRoleResolver
-from skillbot.core.models import CommandEnvChannel, CommandEnvKind
-from skillbot.core.skillforge import SkillForgeClient
+from knotum_bot.core.discord_roles import DiscordRoleResolver
+from knotum_bot.core.knotum_api import KnotumApiClient
+from knotum_bot.core.models import CommandEnvChannel, CommandEnvKind
 
 
 @dataclass(frozen=True)
@@ -19,7 +19,7 @@ class CmdEnvDecision:
 class CommandEnvironmentService:
     def __init__(
         self,
-        client: SkillForgeClient,
+        client: KnotumApiClient,
         *,
         db: object | None = None,
         role_resolver: DiscordRoleResolver | None = None,

@@ -49,5 +49,5 @@ def test_release_please_rewrites_the_lockfile() -> None:
     assert {
         "type": "toml",
         "path": "uv.lock",
-        "jsonpath": "$.package[?(@.name.value=='skillbot')].version",
+        "jsonpath": "$.package[?(@.name.value=='knotum-bot')].version",
     } in _extra_files()

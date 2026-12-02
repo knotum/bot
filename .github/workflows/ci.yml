@@ -24,7 +24,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
-      - name: Configure skill-platform access
+      - name: Configure knotum platform access
         env:
           KNOTUM_READ_TOKEN: ${{ secrets.KNOTUM_READ_TOKEN }}
         run: |

@@ -1,6 +1,6 @@
 import discord
 
-from skillbot.core.models import MemberRole
+from knotum_bot.core.models import MemberRole
 
 
 class DiscordRoleResolver:

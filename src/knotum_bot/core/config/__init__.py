@@ -1,8 +1,8 @@
 from .settings import (
     DiscordSettings,
+    KnotumApiSettings,
     LoggingSettings,
     Settings,
-    SkillForgeSettings,
     get_settings,
 )
 
@@ -10,6 +10,6 @@ __all__ = [
     "DiscordSettings",
     "LoggingSettings",
     "Settings",
-    "SkillForgeSettings",
+    "KnotumApiSettings",
     "get_settings",
 ]

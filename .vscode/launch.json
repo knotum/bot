@@ -2,10 +2,10 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Run SkillBot",
+      "name": "Run knotum Bot",
       "type": "debugpy",
       "request": "launch",
-      "module": "skillbot",
+      "module": "knotum_bot",
       "envFile": "${workspaceFolder}/.env",
       "console": "integratedTerminal"
     }
