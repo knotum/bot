@@ -28,7 +28,19 @@ updates:
         patterns:
           - "*"
 
+  # The builder (uv) and runtime (python) stages must run the same Python minor: a .venv built for one does not
+  # import under another. Python upgrades are deliberate PRs that move both stages, .python-version and
+  # requires-python together (tests/test_python_version.py guards this); dependabot only does patch/digest bumps.
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      docker-images:
+        patterns:
+          - "*"
+    ignore:
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "*astral-sh/uv"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
