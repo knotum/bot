@@ -1,10 +1,10 @@
 # Decisions
 
-SkillBot's architecture decisions, one file each (`NNNN-title.md`). It has none of its own yet.
+knotum Bot's architecture decisions, one file each (`NNNN-title.md`). It has none of its own yet.
 
-## Inherited from SkillForge
+## Inherited from the knotum API
 
-- [ADR 0009][adr-0009] - the bot owns its Discord workflows; SkillForge keeps central data and pushes nothing.
+- [ADR 0009][adr-0009] - the bot owns its Discord workflows; the knotum API keeps central data and pushes nothing.
   Accepted, 2026-09.
 - [ADR 0003][adr-0003] - two-phase `prepare`/`commit` for Discord state. Superseded by 0009; its rules live on in
   [Reservations](../specs/reservations.md).
@@ -13,7 +13,7 @@ SkillBot's architecture decisions, one file each (`NNNN-title.md`). It has none 
 
 ## To decide
 
-Open for the business. The specs record what SkillForge `v0.5.0` did; neither answer is taken here.
+Open for the business. The specs record what knotum API `v0.5.0` did; neither answer is taken here.
 
 - **One tutor per student, or several?** The CRM allows several: a `TUTOR_OF` relation is keyed by both parties and
   its type ([`PartyRelation`][m-relation]). At `v0.5.0` a student had one workspace per guild under exactly one
@@ -21,7 +21,7 @@ Open for the business. The specs record what SkillForge `v0.5.0` did; neither an
   ([Workspaces](../specs/workspaces.md#transitions)).
 - **Archive or delete a workspace on off-boarding, and how long to keep it?** At `v0.5.0` off-boarding deleted the
   student channel and the workspace rows; only the committed operation row stayed, with no retention. The archive
-  categories held stashed students, not off-boarded ones ([Off-boarding](../specs/off-boarding.md)). SkillForge
+  categories held stashed students, not off-boarded ones ([Off-boarding](../specs/off-boarding.md)). The knotum API
   [#47][i47] left this criterion unticked.
 
 ## Settled
