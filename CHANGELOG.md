@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.0](https://github.com/knotum/bot/compare/v0.1.0...v0.2.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* production `KNOTUM_API__CLIENT_ID` must be `knotum-bot` from the cutover deploy on, together with the api release that renames the client.
+* the settings prefix SKILLFORGE__ is now KNOTUM_API__ (KNOTUM_API__BASE_URL, KNOTUM_API__CLIENT_ID, KNOTUM_API__CLIENT_SECRET, KNOTUM_API__TIMEOUT_SECONDS); the module entry point is python -m knotum_bot.
+
+### Code Refactoring
+
+* rename the runtime identifiers to knotum ([#53](https://github.com/knotum/bot/issues/53)) ([4d4da4d](https://github.com/knotum/bot/commit/4d4da4d1dd4defcc022bab26bd7501aaea261f06))
+* rename to knotum-bot ([#48](https://github.com/knotum/bot/issues/48)) ([3e2770b](https://github.com/knotum/bot/commit/3e2770bb7e5326b58ae3e60956cbe3973a01d858))
+
 ## [0.1.0](https://github.com/Nachhilfe-Leon-Weimann/skillbot/compare/v0.1.0...v0.1.0) (2026-09-21)
 
 
