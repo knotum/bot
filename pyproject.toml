@@ -19,6 +19,13 @@ dev = ["pytest>=9.2.0", "ruff>=0.17.4", "ty>=0.0.98"]
 requires      = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"
 
+[tool.uv]
+# No release younger than three days: malicious releases are usually found within days. This also covers Renovate's
+# lock-file maintenance and a manual `uv add` or `uv lock --upgrade`. For an urgent fix, name that one package in
+# `exclude-newer-package`, with its reason, and remove the entry once the release is three days old:
+#   exclude-newer-package = { some-package = "0 days" }  # reason, CVE or issue link
+exclude-newer = "3 days"
+
 [tool.uv.sources]
 knotum-core = { git = "https://github.com/knotum/core.git", tag = "v0.3.0" }
 
