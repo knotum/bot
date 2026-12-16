@@ -1,6 +1,6 @@
 [project]
 name = "knotum-bot"
-version = "0.1.0"
+version = "0.2.0"
 description = "A Discord bot for tutoring management and automation."
 readme = "README.md"
 requires-python = ">=3.15"
