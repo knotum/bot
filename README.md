@@ -23,7 +23,7 @@ Everything else is in the [`justfile`](justfile).
 Merging the release PR (`chore(main): release X.Y.Z`) is the release: tag, image and deploy follow. Never bump
 the version or tag by hand - the conventional commits on `main` (`feat`, `fix`, `!`) drive both.
 
-The platform's one flow, documented in knotum/api:
-[`release-flow.md`](https://github.com/knotum/api/blob/main/docs/specs/release-flow.md)
-(the why), [rolling back](https://github.com/knotum/api#rolling-back), and
-[`knotum/workflows`](https://github.com/knotum/workflows) (the deploy).
+See the [shared release contract](https://github.com/knotum/workflows/blob/main/docs/specs/release-flow.md)
+and [deployment inputs](https://github.com/knotum/workflows#calling-deployyml).
+The [API rollback example](https://github.com/knotum/api#rolling-back) includes API-specific migration steps.
+Check the target service's compose file and storage compatibility before restoring a release.
