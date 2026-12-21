@@ -18,6 +18,9 @@ Needs `uv`, `just` and a `.env` (see [`.env.example`](.env.example)).
 
 Everything else is in the [`justfile`](justfile).
 
+See the [contributor guide](https://github.com/knotum/.github/blob/main/CONTRIBUTING.md) for the shared workflow, reviews
+and rules for agents.
+
 ## Releasing
 
 Merging the release PR (`chore(main): release X.Y.Z`) is the release: tag, image and deploy follow. Never bump
